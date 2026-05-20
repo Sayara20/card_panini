@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Panini Card Maker</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500&display=swap');
+@import url('link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet');
+
+
+/* Reemplaza la variable --muted por un color más claro */
+:root {
+  --gold:#f5c518;
+  --dark:#07070f;
+  --panel:#0f0f1c;
+  --panel2:#171728;
+  --border:#1f1f38;
+  --accent:#00b8f0;
+  --green:#00df72;
+  --red:#ff3f5e;
+  --text:#f5f5ff;
+  --muted:#8a8ab0;        /* Cambiado de #50506a a más claro */
+}
+
+/* Aumenta el tamaño base de la fuente del body */
+body {
+  background:var(--dark);
+  color:var(--text);
+  font-family:'Barlow', sans-serif;
+  font-size: 16px;        /* Base más grande */
+  line-height: 1.5;
+}
+
+/* Mejora textos del header */
+header p {
+  font-family:'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;     /* Antes 0.68rem */
+  color: #b0b0d0;         /* Más claro */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Títulos de paneles más legibles */
+.ptitle {
+  font-family:'Bebas Neue', sans-serif;
+  font-size: 1.1rem;      /* Antes 0.95rem */
+  letter-spacing: 3px;
+  color:var(--accent);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+
+/* Labels más claros */
+.slabel {
+  font-family:'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;     /* Antes 0.68rem */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #b0b0d0;         /* Más claro */
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+/* Texto de información en uploads */
+.usub {
+  font-size: 0.72rem;     /* Antes 0.68rem */
+  color: #9a9ac0;         /* Más claro */
+  margin-top: 2px;
+}
+
+/* Títulos de upload */
+.utitle {
+  font-family:'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;     /* Antes 0.8rem */
+  letter-spacing: 1px;
+  color:var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tips más legibles */
+.tip {
+  background:rgba(0,184,240,.08);  /* Más opaco */
+  border:1px solid rgba(0,184,240,.15);
+  border-radius:8px;
+  padding:10px 12px;
+  font-size: 0.78rem;     /* Antes 0.72rem */
+  color: #b8e6ff;         /* Más claro */
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+/* Labels de campos */
+.field label {
+  display:block;
+  font-family:'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;     /* Antes 0.68rem */
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #b0b0d0;         /* Más claro */
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+/* Inputs con mejor contraste */
+.field input, .field select {
+  width:100%;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 12px;      /* Más padding */
+  color:var(--text);
+  font-family:'Barlow', sans-serif;
+  font-size: 0.9rem;      /* Antes 0.87rem */
+  outline:none;
+  transition:border-color .2s;
+}
+
+/* Placeholder más visible */
+.field input::placeholder {
+  color: #6a6a90;
+  opacity: 0.7;
+}
+
+/* Texto de estado/status */
+.status {
+  font-family:'Barlow Condensed', sans-serif;
+  font-size: 0.82rem;     /* Antes 0.74rem */
+  letter-spacing: 1px;
+  color: #b0b0d0;
+  text-align: center;
+  min-height: 18px;
+  max-width: 320px;
+  font-weight: 500;
+}
+
+/* Texto del botón generar */
+.gen-btn {
+  width:100%;
+  padding:14px;           /* Más padding */
+  background:linear-gradient(135deg,var(--gold),#c9960a);
+  color:#000;
+  font-family:'Bebas Neue', sans-serif;
+  font-size: 1.3rem;      /* Antes 1.18rem */
+  letter-spacing: 4px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  margin-top:14px;
+  transition:transform .15s,box-shadow .15s,opacity .15s;
+  box-shadow:0 4px 22px rgba(245,197,24,.25);
+  font-weight: bold;
+}
+
+/* Texto en sliders */
+.srow span:first-child {
+  font-family:'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;     /* Antes 0.68rem */
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #b0b0d0;
+  width: 34px;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.srow .val {
+  font-family:'Barlow Condensed', sans-serif;
+  font-size: 0.78rem;     /* Antes 0.72rem */
+  color: var(--accent);
+  width: 36px;
+  text-align: right;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+/* Mensajes de pensamiento/loading */
+.thinking p {
+  font-family:'Barlow Condensed', sans-serif;
+  font-size: 0.88rem;     /* Antes 0.78rem */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: center;
+  font-weight: 600;
+}
+
+.thinking small {
+  font-size: 0.7rem;      /* Antes 0.62rem */
+  color: #b0b0d0;
+  letter-spacing: 1px;
+}
+
+/* Badge de estado en uploads */
+.ubadge {
+  display:none;
+  align-items:center;
+  gap:4px;
+  font-family:'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;      /* Antes 0.65rem */
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--green);
+  padding: 4px 10px;
+  border: 1px solid rgba(0,223,114,.35);
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+/* Texto del botón descargar */
+.dl-btn {
+  width:100%;
+  max-width:320px;
+  padding:12px;           /* Más padding */
+  background:transparent;
+  color:var(--gold);
+  font-family:'Bebas Neue', sans-serif;
+  font-size: 1.1rem;      /* Antes 1rem */
+  letter-spacing: 3px;
+  border:1px solid rgba(245,197,24,.35);
+  border-radius:10px;
+  cursor:pointer;
+  transition:background .2s,border-color .2s;
+  display:none;
+  font-weight: bold;
+}
+
+/* AI pill más legible */
+.ai-pill {
+  margin-left:auto;
+  background:rgba(0,184,240,.12);
+  border:1px solid rgba(0,184,240,.3);
+  border-radius:20px;
+  padding:5px 14px;       /* Más padding */
+  font-family:'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;     /* Antes 0.7rem */
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+/* Texto en la vista previa inicial */
+#card-canvas + .status {
+  font-size: 0.75rem;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--dark);color:var(--text);font-family:'Barlow',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+
+header{width:100%;padding:14px 30px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:var(--panel);position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.5);}
+.hlogo{width:36px;height:36px;background:linear-gradient(135deg,var(--gold),#c9960a);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;color:#000;font-size:1.1rem;flex-shrink:0;}
+header h1{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:4px;color:var(--gold);line-height:1;}
+header p{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.ai-pill{margin-left:auto;background:rgba(0,184,240,.1);border:1px solid rgba(0,184,240,.25);border-radius:20px;padding:4px 12px;font-family:'Barlow Condensed',sans-serif;font-size:.7rem;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:6px;}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+.app{width:100%;max-width:1180px;padding:26px 16px;display:grid;grid-template-columns:410px 1fr;gap:22px;align-items:start;}
+@media(max-width:860px){.app{grid-template-columns:1fr;}}
+
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;}
+.ptitle{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:3px;color:var(--accent);display:flex;align-items:center;gap:8px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.pdot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+
+.step{display:flex;align-items:flex-start;gap:11px;margin-bottom:16px;}
+.snum{width:24px;height:24px;border-radius:50%;background:var(--panel2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:.88rem;color:var(--accent);flex-shrink:0;margin-top:2px;transition:all .2s;}
+.snum.done{background:rgba(0,184,240,.15);border-color:var(--accent);}
+.sbody{flex:1;}
+.slabel{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+
+.uzone{border:2px dashed var(--border);border-radius:10px;min-height:74px;display:flex;align-items:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative;overflow:hidden;padding:9px 13px;gap:11px;}
+.uzone:hover{border-color:var(--accent);background:rgba(0,184,240,.03);}
+.uzone.ready{border-color:var(--gold);border-style:solid;}
+.uzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.uthumb{width:50px;height:62px;object-fit:cover;border-radius:6px;display:none;flex-shrink:0;}
+.uzone.ready .uthumb{display:block;}
+.uinfo{flex:1;min-width:0;}
+.utitle{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:1px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.usub{font-size:.68rem;color:var(--muted);margin-top:2px;}
+.uicon{font-size:1.7rem;opacity:.28;}
+.uzone.ready .uicon,.uzone.ready .udef{display:none;}
+.ubadge{display:none;align-items:center;gap:4px;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);padding:3px 8px;border:1px solid rgba(0,223,114,.25);border-radius:20px;white-space:nowrap;flex-shrink:0;}
+.uzone.ready .ubadge{display:flex;}
+
+.divider{height:1px;background:var(--border);margin:14px 0;}
+
+.field{margin-bottom:10px;}
+.field label{display:block;font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.field input,.field select{width:100%;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-family:'Barlow',sans-serif;font-size:.87rem;outline:none;transition:border-color .2s;}
+.field input:focus,.field select:focus{border-color:var(--accent);}
+.field select option{background:var(--panel2);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+
+.tip{background:rgba(0,184,240,.05);border:1px solid rgba(0,184,240,.1);border-radius:8px;padding:8px 11px;font-size:.72rem;color:rgba(0,184,240,.72);line-height:1.5;margin-top:6px;}
+.tip b{color:var(--accent);}
+
+.gen-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold),#c9960a);color:#000;font-family:'Bebas Neue',sans-serif;font-size:1.18rem;letter-spacing:4px;border:none;border-radius:10px;cursor:pointer;margin-top:14px;transition:transform .15s,box-shadow .15s,opacity .15s;box-shadow:0 4px 22px rgba(245,197,24,.25);}
+.gen-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 32px rgba(245,197,24,.45);}
+.gen-btn:disabled{opacity:.3;cursor:not-allowed;}
+
+/* ── RIGHT ── */
+.preview-wrap{position:sticky;top:76px;display:flex;flex-direction:column;align-items:center;gap:14px;}
+.preview-title{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:3px;color:var(--gold);display:flex;align-items:center;gap:8px;width:100%;max-width:340px;border-bottom:1px solid var(--border);padding-bottom:10px;}
+
+/* Card stage — proporción exacta 4.8 × 6.5 pulgadas */
+/* 4.8/6.5 = 0.7384 → alto = ancho / 0.7384 */
+.card-stage{width:320px;height:433px;border-radius:12px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.05);flex-shrink:0;background:#000;position:relative;}
+#card-canvas{display:block;width:320px;height:433px;}
+
+/* AI thinking overlay */
+.thinking{position:absolute;inset:0;background:rgba(5,5,14,.9);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:10;}
+.thinking.on{display:flex;}
+.spinner{width:48px;height:48px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.thinking p{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);text-align:center;}
+.thinking small{font-size:.62rem;color:var(--muted);letter-spacing:1px;}
+
+.prog-wrap{width:100%;max-width:320px;height:3px;background:var(--border);border-radius:2px;overflow:hidden;display:none;}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));width:0%;transition:width .3s;border-radius:2px;}
+
+.status{font-family:'Barlow Condensed',sans-serif;font-size:.74rem;letter-spacing:1px;color:var(--muted);text-align:center;min-height:18px;max-width:320px;}
+.status.proc{color:var(--accent);}
+.status.ok{color:var(--green);}
+.status.err{color:var(--red);}
+
+.dl-btn{width:100%;max-width:320px;padding:11px;background:transparent;color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:3px;border:1px solid rgba(245,197,24,.35);border-radius:10px;cursor:pointer;transition:background .2s,border-color .2s;display:none;}
+.dl-btn:hover{background:rgba(245,197,24,.1);border-color:var(--gold);}
+
+/* Color picker de fondo */
+.bg-picker-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.bg-swatch{width:26px;height:26px;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:border-color .15s,transform .15s;flex-shrink:0;}
+.bg-swatch:hover{transform:scale(1.15);}
+.bg-swatch.active{border-color:var(--accent);}
+.bg-custom{width:34px;height:26px;border-radius:6px;cursor:pointer;border:2px solid var(--border);background:transparent;padding:0;overflow:hidden;flex-shrink:0;}
+.bg-custom::-webkit-color-swatch-wrapper{padding:0;}
+.bg-custom::-webkit-color-swatch{border:none;border-radius:4px;}
+.srow{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.srow span{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);width:34px;flex-shrink:0;}
+.srow input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer;}
+.srow .val{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;color:var(--accent);width:36px;text-align:right;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hlogo">P</div>
+  <div>
+    <h1>Panini Card Maker</h1>
+    <p>Generador de figuritas — selección de plantilla por país</p>
+  </div>
+  <div class="ai-pill"><div class="ai-dot"></div>Creaciones Sayara</div>
+</header>
+
+<div class="app">
+
+<!-- ════ LEFT PANEL ════ -->
+<div class="panel">
+  <div class="ptitle"><div class="pdot"></div>CONFIGURACIÓN</div>
+
+  <!-- STEP 1: Template selector desde carpeta img/ -->
+  <div class="step">
+    <div class="snum done" id="sn1">1</div>
+    <div class="sbody">
+      <div class="slabel">Seleccionar plantilla</div>
+      <div class="field">
+        <label>Selección (prefijo de país)</label>
+        <select id="template-select">
+          <option value="">— Elige una plantilla —</option>
+          <option value="mex">MEX — México</option>
+          <option value="usa">USA — Estados Unidos</option>
+          <option value="can">CAN — Canadá</option>
+        </select>
+      </div>
+      <div id="template-preview-wrap" style="display:none;margin-top:8px;">
+        <img id="template-thumb-preview" style="width:100%;border-radius:8px;border:1px solid var(--border);display:block;" alt="Vista previa plantilla">
+      </div>
+      <div class="tip" id="tip-plantilla" style="margin-top:8px;">
+        <b>Elije una de las opciones</b> </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: Player photo -->
+  <div class="step">
+    <div class="snum" id="sn2">2</div>
+    <div class="sbody">
+      <div class="slabel">Foto del jugador</div>
+      <div class="uzone" id="z2">
+        <input type="file" id="i2" accept="image/*">
+        <div class="uicon">🙍</div>
+        <div class="uinfo udef">
+          <div class="utitle">Foto de referencia</div>
+          <div class="usub">Se recorta y coloca sobre la plantilla</div>
+        </div>
+        <img class="uthumb" id="th2" alt="">
+        <div class="uinfo" id="inf2" style="display:none">
+          <div class="utitle" id="fn2">—</div>
+          <div class="usub">Jugador listo ✓</div>
+        </div>
+        <div class="ubadge">✓ LISTO</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEP 3: Player data -->
+  <div class="step">
+    <div class="snum">3</div>
+    <div class="sbody">
+      <div class="slabel">Datos del jugador</div>
+      <div class="field">
+        <label>Nombre completo</label>
+        <input type="text" id="f-name" placeholder="Nombre Completo" value="">
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label>Fecha nac.</label>
+          <input type="text" id="f-dob" placeholder="13-08-2016" value="">
+        </div>
+        <div class="field">
+          <label>Estatura</label>
+          <input type="text" id="f-height" placeholder="1,40m" value="">
+        </div>
+        <div class="field">
+          <label>Peso</label>
+          <input type="text" id="f-weight" placeholder="60kg" value="">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4: Club -->
+  <div class="step">
+    <div class="snum">4</div>
+    <div class="sbody">
+      <div class="slabel">Club</div>
+      <div class="field">
+        <label>Nombre del club</label>
+        <input type="text" id="f-club" placeholder="PUMAS UNAM (MÉX)" value="">
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP BG: Canvas background color -->
+  <div class="step">
+    <div class="snum">🎨</div>
+    <div class="sbody">
+      <div class="slabel">Color de fondo del lienzo</div>
+      <div class="bg-picker-row" id="bg-picker-row">
+        <div class="bg-swatch active" data-color="#000000" style="background:#000000" title="Negro"></div>
+        <div class="bg-swatch" data-color="#ffffff" style="background:#ffffff" title="Blanco"></div>
+        <div class="bg-swatch" data-color="#1a1a2e" style="background:#1a1a2e" title="Azul noche"></div>
+        <div class="bg-swatch" data-color="#0d3b1e" style="background:#0d3b1e" title="Verde oscuro"></div>
+        <div class="bg-swatch" data-color="#1c0a00" style="background:#1c0a00" title="Marrón oscuro"></div>
+        <div class="bg-swatch" data-color="#3a0020" style="background:#3a0020" title="Vino"></div>
+        <div class="bg-swatch" data-color="#f5f5f0" style="background:#f5f5f0" title="Crema"></div>
+        <div class="bg-swatch" data-color="#c9960a" style="background:#c9960a" title="Dorado"></div>
+        <input class="bg-custom" type="color" id="bg-custom-color" value="#000000" title="Color personalizado">
+      </div>
+      <div class="tip" style="margin-top:6px;"><b>El color elegido</b> se aplica al fondo del lienzo de previsualización antes de cargar la plantilla.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+
+  <div class="divider"></div>
+
+  <!-- STEP 6: Position adjust -->
+  <div class="step">
+    <div class="snum">6</div>
+    <div class="sbody">
+      <div class="slabel">Ajuste fino del jugador</div>
+      <div class="srow"><span>↕ Y</span><input type="range" id="sl-y" min="-80" max="20" value="0"><span class="val" id="vl-y">0</span></div>
+      <div class="srow"><span>↔ X</span><input type="range" id="sl-x" min="-80" max="80" value="0"><span class="val" id="vl-x">0</span></div>
+      <div class="srow"><span>⊞ TAM</span><input type="range" id="sl-s" min="50" max="180" value="100"><span class="val" id="vl-s">100%</span></div>
+    </div>
+  </div>
+
+  <button class="gen-btn" id="gen-btn" disabled>⚡ GENERAR FIGURITA</button>
+</div>
+
+<!-- ════ RIGHT PREVIEW ════ -->
+<div class="preview-wrap">
+  <div class="preview-title"><div class="pdot" style="background:var(--gold)"></div>VISTA PREVIA</div>
+
+  <div class="card-stage" id="card-stage">
+    <canvas id="card-canvas" width="461" height="624"></canvas>
+    <div class="thinking" id="thinking">
+      <div class="spinner"></div>
+      <p id="th-msg">Procesando…</p>
+      <small id="th-sub">Espera un momento</small>
+    </div>
+  </div>
+
+  <div class="prog-wrap" id="prog-wrap"><div class="prog-bar" id="prog-bar"></div></div>
+  <div class="status" id="status">Sube la plantilla y la foto para comenzar</div>
+  <button class="dl-btn" id="dl-btn">⬇ DESCARGAR PNG (300 DPI)</button>
+</div>
+
+</div><!-- /app -->
+
+<script>
+/* ══════════════ STATE ══════════════ */
+let img1=null, img2=null;
+let img1B64=null, img2B64=null, img1Type='image/png', img2Type='image/jpeg';
+let adjX=0, adjY=0, adjS=1.0;
+let canvasBgColor='#000000';  // Color de fondo del lienzo
+
+// Tamaño interno del canvas: 4.8 × 6.5 pulgadas a 96 DPI (proporción exacta)
+const CW = Math.round(4.8 * 96); // 461 px de ancho
+const CH = Math.round(6.5 * 96); // 624 px de alto
+const canvas=document.getElementById('card-canvas');
+canvas.width = CW;
+canvas.height = CH;
+const ctx=canvas.getContext('2d');
+
+/* ══════════════ UPLOADS ══════════════ */
+function toB64(file){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();
+    fr.onload=e=>res({b64:e.target.result.split(',')[1],type:file.type||'image/png'});
+    fr.onerror=rej;
+    fr.readAsDataURL(file);
+  });
+}
+
+function setupUp(inId,zId,thId,infId,fnId,snId,cb){
+  const inp=document.getElementById(inId);
+  const zone=document.getElementById(zId);
+  const thumb=document.getElementById(thId);
+  const info=document.getElementById(infId);
+  const fn=document.getElementById(fnId);
+  const sn=document.getElementById(snId);
+  inp.addEventListener('change',async e=>{
+    const f=e.target.files[0]; if(!f)return;
+    const url=URL.createObjectURL(f);
+    const {b64,type}=await toB64(f);
+    const img=new Image(); img.crossOrigin='anonymous';
+    img.onload=()=>{
+      thumb.src=url;
+      fn.textContent=f.name.length>22?f.name.slice(0,20)+'…':f.name;
+      zone.classList.add('ready');
+      info.style.display='block';
+      sn.classList.add('done');
+      cb(img,b64,type);
+      checkReady();
+    };
+    img.src=url;
+  });
+}
+/* ── SELECTOR DE PLANTILLA DESDE CARPETA img/ ── */
+document.getElementById('template-select').addEventListener('change', function() {
+  const prefix = this.value;
+  if (!prefix) { img1 = null; img1B64 = null; img1Type = 'image/png'; checkReady(); return; }
+
+  const imgPath = `img/${prefix}-card.png`;
+  const previewWrap = document.getElementById('template-preview-wrap');
+  const previewImg = document.getElementById('template-thumb-preview');
+
+  const loader = new Image();
+  loader.crossOrigin = 'anonymous';
+  loader.onload = async () => {
+    
+    img1 = loader;
+    // Convertir a base64 para enviar a la API
+    const tmpCanvas = document.createElement('canvas');
+    tmpCanvas.width = loader.naturalWidth;
+    tmpCanvas.height = loader.naturalHeight;
+    const tmpCtx = tmpCanvas.getContext('2d');
+    tmpCtx.drawImage(loader, 0, 0);
+    const dataURL = tmpCanvas.toDataURL('image/png');
+    img1B64 = dataURL.split(',')[1];
+    img1Type = 'image/png';
+
+    previewImg.src = imgPath;
+    previewWrap.style.display = 'none';
+    document.getElementById('sn1').classList.add('done');
+
+    const tip = document.getElementById('tip-plantilla');
+    tip.innerHTML = '<b>✓ Imagen cargada</b> — ' + prefix.toUpperCase() + '-card.png lista para usar.';
+    tip.style.background = 'rgba(0,223,114,.08)';
+    tip.style.borderColor = 'rgba(0,223,114,.2)';
+    tip.style.color = 'var(--green)';
+
+    checkReady();
+  };
+  loader.onerror = () => {
+    alert(`No se encontró la imagen: ${imgPath}\nAsegúrate de que exista la carpeta img/ con el archivo ${prefix}-card.png`);
+    img1 = null; checkReady();
+  };
+  loader.src = imgPath;
+});
+
+setupUp('i2','z2','th2','inf2','fn2','sn2',(img,b64,t)=>{img2=img;img2B64=b64;img2Type=t;});
+function checkReady(){document.getElementById('gen-btn').disabled=!(img1&&img2);}
+
+/* ══════════════ SLIDERS ══════════════ */
+[['x',v=>{adjX=v;}],['y',v=>{adjY=v;}],['s',v=>{adjS=v/100;}]].forEach(([k,fn])=>{
+  const sl=document.getElementById('sl-'+k);
+  const vl=document.getElementById('vl-'+k);
+  sl.addEventListener('input',()=>{fn(+sl.value);vl.textContent=k==='s'?sl.value+'%':sl.value;});
+});
+
+/* ══════════════ FONDO DEL LIENZO ══════════════ */
+(function(){
+  const swatches=document.querySelectorAll('.bg-swatch');
+  const customInput=document.getElementById('bg-custom-color');
+
+  function applyBg(color){
+    canvasBgColor=color;
+    customInput.value=color;
+    swatches.forEach(s=>s.classList.toggle('active', s.dataset.color===color));
+    refreshCanvasBg();
+  }
+
+  swatches.forEach(s=>s.addEventListener('click',()=>applyBg(s.dataset.color)));
+
+  customInput.addEventListener('input',()=>{
+    canvasBgColor=customInput.value;
+    swatches.forEach(s=>s.classList.remove('active'));
+    refreshCanvasBg();
+  });
+})();
+
+function refreshCanvasBg(){
+  // Solo actualiza el fondo visible si todavía no se generó la figurita
+  if(!img1){
+    drawInitialCanvas();
+  }
+}
+
+function drawInitialCanvas(){
+  ctx.clearRect(0,0,CW,CH);
+  ctx.fillStyle=canvasBgColor; ctx.fillRect(0,0,CW,CH);
+  // Subtle grid
+  ctx.strokeStyle='rgba(255,255,255,.03)'; ctx.lineWidth=1;
+  for(let i=0;i<CW;i+=44){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,CH);ctx.stroke();}
+  for(let j=0;j<CH;j+=44){ctx.beginPath();ctx.moveTo(0,j);ctx.lineTo(CW,j);ctx.stroke();}
+  // Glow
+  const g=ctx.createRadialGradient(CW/2,CH*.45,0,CW/2,CH*.45,CW*.5);
+  g.addColorStop(0,'rgba(0,184,240,.06)'); g.addColorStop(1,'transparent');
+  ctx.fillStyle=g; ctx.fillRect(0,0,CW,CH);
+  // Text
+  ctx.fillStyle='rgba(245,197,24,.1)';
+  ctx.font='bold 88px Bebas Neue,Arial';
+  ctx.textAlign='center'; ctx.fillText('SAYARA',CW/2,CH/2-10);
+  ctx.font='20px Barlow Condensed,Arial'; ctx.fillStyle='rgba(255,255,255,.15)';
+  ctx.fillText('SUBE LA PLANTILLA Y LA FOTO',CW/2,CH/2+34);
+}
+
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function setProg(p){document.getElementById('prog-bar').style.width=p+'%';}
+function setStat(m,c=''){const s=document.getElementById('status');s.textContent=m;s.className='status '+c;}
+function showThink(msg,sub){
+  document.getElementById('th-msg').textContent=msg||'Procesando…';
+  document.getElementById('th-sub').textContent=sub||'Espera un momento';
+  document.getElementById('thinking').classList.add('on');
+}
+function hideThink(){document.getElementById('thinking').classList.remove('on');}
+
+/* ══════════════ BG REMOVAL (flood fill from edges) ══════════════ */
+function removeBg(srcImg){
+  const tc=document.createElement('canvas');
+  const iw=srcImg.naturalWidth||srcImg.width;
+  const ih=srcImg.naturalHeight||srcImg.height;
+  tc.width=iw; tc.height=ih;
+  const c2=tc.getContext('2d'); c2.drawImage(srcImg,0,0);
+  const data=c2.getImageData(0,0,iw,ih); const px=data.data;
+
+  // Sample edges to find background color
+  const pts=[];
+  for(let i=0;i<6;i++){
+    const t=Math.floor(i*iw/5);
+    pts.push([t,0],[t,ih-1],[0,Math.floor(i*ih/5)],[iw-1,Math.floor(i*ih/5)]);
+  }
+  let rS=0,gS=0,bS=0;
+  pts.forEach(([x,y])=>{const i=(y*iw+x)*4;rS+=px[i];gS+=px[i+1];bS+=px[i+2];});
+  const bgR=rS/pts.length,bgG=gS/pts.length,bgB=bS/pts.length;
+
+  const THRESH=60;
+  const mask=new Uint8Array(iw*ih);
+  const queue=[];
+  function dist(i){const dr=px[i]-bgR,dg=px[i+1]-bgG,db=px[i+2]-bgB;return Math.sqrt(dr*dr+dg*dg+db*db);}
+
+  for(let x=0;x<iw;x++) for(const y of[0,ih-1]){const idx=y*iw+x;if(!mask[idx]&&dist(idx*4)<THRESH){mask[idx]=1;queue.push(idx);}}
+  for(let y=1;y<ih-1;y++) for(const x of[0,iw-1]){const idx=y*iw+x;if(!mask[idx]&&dist(idx*4)<THRESH){mask[idx]=1;queue.push(idx);}}
+  let qi=0;
+  while(qi<queue.length){
+    const idx=queue[qi++];const x=idx%iw,y=Math.floor(idx/iw);
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx=x+dx,ny=y+dy;if(nx<0||nx>=iw||ny<0||ny>=ih)continue;
+      const ni=ny*iw+nx;if(!mask[ni]&&dist(ni*4)<THRESH){mask[ni]=1;queue.push(ni);}
+    }
+  }
+  for(let i=0;i<iw*ih;i++) if(mask[i])px[i*4+3]=0;
+  // Feather
+  for(let i=0;i<iw*ih;i++){
+    if(mask[i])continue;const x=i%iw,y=Math.floor(i/iw);let m=0;
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){
+      const nx=x+dx,ny=y+dy;if(nx>=0&&nx<iw&&ny>=0&&ny<ih&&mask[ny*iw+nx])m++;
+    }
+    if(m>0)px[i*4+3]=Math.max(0,px[i*4+3]-50*m);
+  }
+  c2.putImageData(data,0,0); return tc;
+}
+
+/* ══════════════ ANALYZE TEMPLATE WITH AI ══════════════
+   Claude tells us exactly where the green boxes and player zone are
+   in normalized coordinates (0-1) relative to image dimensions.
+══════════════════════════════════════════════════════ */
+async function analyzeTemplate(){
+  const prompt=`Analiza esta imagen de plantilla de figurita Panini y devuelve SOLO un JSON con las coordenadas normalizadas (0.0 a 1.0) de los elementos clave, donde (0,0) es esquina superior izquierda y (1,1) es esquina inferior derecha.
+
+Devuelve exactamente este JSON sin nada más:
+{
+  "playerZone": {"x": float, "y": float, "w": float, "h": float},
+  "box1": {"x": float, "y": float, "w": float, "h": float},
+  "box2": {"x": float, "y": float, "w": float, "h": float},
+  "bgColor": "#xxxxxx"
+}
+
+Donde:
+- "playerZone": el área negra/vacía donde debe aparecer el jugador (entre los números y los recuadros verdes)
+- "box1": el primer recuadro verde (superior, más grande — para nombre/datos)
+- "box2": el segundo recuadro verde (inferior — para el club)
+- "bgColor": color de fondo dominante de la plantilla en hex
+
+La imagen tiene fondo negro con números decorativos (25/26 en verde y rojo), elementos de Portugal en la derecha, y dos recuadros verdes en la parte inferior izquierda.`;
+
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:500,
+        messages:[{role:'user',content:[
+          {type:'image',source:{type:'base64',media_type:img1Type,data:img1B64}},
+          {type:'text',text:prompt}
+        ]}]
+      })
+    });
+    const data=await resp.json();
+    const raw=data.content?.filter(c=>c.type==='text').map(c=>c.text).join('');
+    const clean=raw.replace(/```json|```/g,'').trim();
+    return JSON.parse(clean);
+  }catch(e){
+    console.warn('Template analysis failed, using defaults',e);
+    // Defaults based on visual inspection of the uploaded template
+    // Template is square ~1067×1067
+    // Player zone: roughly x=0.03, y=0.45, w=0.72, h=0.32 (the black area between numbers and boxes)
+    // Box1 (top green): roughly x=0.03, y=0.76, w=0.71, h=0.11
+    // Box2 (bottom green): roughly x=0.03, y=0.88, w=0.71, h=0.09
+    return {
+      playerZone:{x:0.03,y:0.44,w:0.71,h:0.33},
+      box1:{x:0.03,y:0.77,w:0.71,h:0.105},
+      box2:{x:0.03,y:0.885,w:0.71,h:0.09},
+      bgColor:'#000000'
+    };
+  }
+}
+
+/* ══════════════ TEXT FITTING ══════════════ */
+function fitText(c,text,maxW,startSize,font){
+  let sz=startSize;
+  c.font=`${font} ${sz}px 'Bebas Neue',Arial`;
+  while(c.measureText(text).width>maxW&&sz>10){sz--;c.font=`${font} ${sz}px 'Bebas Neue',Arial`;}
+  return sz;
+}
+
+/* ══════════════ DRAW FINAL CARD (TEXTOS MEJORADOS) ══════════════ */
+/* ══════════════ DRAW FINAL CARD (SIN SOMBRAS NI BORDES) ══════════════ */
+/* ══════════════ DRAW FINAL CARD (ROBOTO SLAB) ══════════════ */
+async function drawCard(layout, playerCut){
+  ctx.clearRect(0,0,CW,CH);
+
+  /* 0 ─ Rellenar fondo con el color elegido por el usuario */
+  ctx.fillStyle = canvasBgColor;
+  ctx.fillRect(0, 0, CW, CH);
+
+  /* 1 ─ Dibujar la plantilla como fondo completo */
+  ctx.drawImage(img1,0,0,CW,CH);
+
+  /* 2 ─ Calcular coordenadas en píxeles */
+  const pz = layout.playerZone;
+  const b1 = layout.box1;
+  const b2 = layout.box2;
+
+  const pzX = Math.floor(pz.x * CW);
+  const pzY = Math.floor(pz.y * CH);
+  const pzW = Math.floor(pz.w * CW);
+  const pzH = Math.floor(pz.h * CH);
+
+  const b1X = Math.floor(b1.x * CW);
+  const b1Y = Math.floor(b1.y * CH);
+  const b1W = Math.floor(b1.w * CW);
+  const b1H = Math.floor(b1.h * CH);
+  
+  const b2X = Math.floor(b2.x * CW);
+  const b2Y = Math.floor(b2.y * CH);
+  const b2W = Math.floor(b2.w * CW);
+  const b2H = Math.floor(b2.h * CH);
+
+  /* 3 ─ Foto del jugador */
+  const iw = playerCut.width, ih = playerCut.height;
+  const scale = Math.max(pzW/iw, pzH/ih) * adjS;
+  const pW = iw * scale, pH = ih * scale;
+  const pX = pzX + pzW/2 - pW/2 + adjX * (CW/90);
+  // Límite Y: no puede bajar más allá del borde inferior de la playerZone
+  const rawPY = pzY + pzH/2 - pH/2 + adjY * (CH/320);
+  const maxPY = pzY + pzH - pH * 0.99; // El jugador no puede bajar más de 40% fuera de la zona
+  const pY = Math.min(rawPY, maxPY);
+
+  ctx.save();
+  ctx.drawImage(playerCut, pX, pY, pW, pH);
+  ctx.restore();
+
+  /* ═══════════════════════════════════════════════════════════════ */
+  /* 4 ─ RECUADRO 1: NOMBRE + ESTADÍSTICAS (ROBOTO SLAB)            */
+  /* ═══════════════════════════════════════════════════════════════ */
+  
+  const name = (document.getElementById('f-name').value || 'NOMBRE JUGADOR').toUpperCase();
+  const dob = document.getElementById('f-dob').value || '13-08-2016';
+  const height = document.getElementById('f-height').value || '1,40m';
+  const weight = document.getElementById('f-weight').value || '60kg';
+  const statsLine = `${dob} / ${height} / ${weight}`;
+
+  // ── NOMBRE DEL JUGADOR ──
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 0;
+  
+  let nameFontSize = Math.min(42, Math.max(16, Math.floor(b1H * 0.55)));
+  ctx.font = `800 ${nameFontSize}px 'Roboto Slab', 'Georgia', serif`;
+  
+  while (ctx.measureText(name).width > b1W * 0.92 && nameFontSize > 16) {
+    nameFontSize--;
+    ctx.font = `800 ${nameFontSize}px 'Roboto Slab', 'Georgia', serif`;
+  }
+  
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText(name, b1X + b1W/2, b1Y + b1H * 0.25);//posicionamento letras 
+  
+  // ── LÍNEA DE ESTADÍSTICAS ──
+  let statsFontSize = Math.min(24, Math.max(12, Math.floor(b1H * 0.50)));
+  ctx.font = `600 ${statsFontSize}px 'Roboto Slab', 'Georgia', serif`;
+  
+  while (ctx.measureText(statsLine).width > b1W * 0.88 && statsFontSize > 12) {
+    statsFontSize--;
+    ctx.font = `600 ${statsFontSize}px 'Roboto Slab', 'Georgia', serif`;
+  }
+  
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText(statsLine, b1X + b1W/2, b1Y + b1H * 0.60); //posicionamento
+  ctx.restore();
+
+  /* ═══════════════════════════════════════════════════════════════ */
+  /* 5 ─ RECUADRO 2: CLUB (ROBOTO SLAB)                             */
+  /* ═══════════════════════════════════════════════════════════════ */
+  
+  const club = (document.getElementById('f-club').value || 'CLUB').toUpperCase();
+  
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 0;
+  
+  let clubFontSize = Math.min(32, Math.max(14, Math.floor(b2H * 0.55)));
+  ctx.font = `800 ${clubFontSize}px 'Roboto Slab', 'Georgia', serif`;
+  
+  while (ctx.measureText(club).width > b2W * 0.88 && clubFontSize > 10) {
+    clubFontSize--;
+    ctx.font = `800 ${clubFontSize}px 'Roboto Slab', 'Georgia', serif`;
+  }
+  
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText(club, b2X + b2W/2, b2Y + b2H * 0.68);
+  ctx.restore();
+
+  /* ═══════════════════════════════════════════════════════════════ */
+  /* 6 ─ SELECCIÓN/JERSEY (TEXTO ADICIONAL OPCIONAL)                */
+  /* ═══════════════════════════════════════════════════════════════ */
+  
+  const jerseyEl = document.getElementById('f-jersey');
+  const jersey = (jerseyEl ? jerseyEl.value : '').toUpperCase();
+  if (jersey && jersey.length > 0 && b2H > 40) {
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    let jerseyFontSize = Math.min(18, Math.max(10, Math.floor(b2H * 0.28)));
+    ctx.font = `500 ${jerseyFontSize}px 'Roboto Slab', 'Georgia', serif`;
+    ctx.fillStyle = '#FFD966';
+    ctx.fillText(jersey, b2X + b2W/2, b2Y + b2H * 0.90);
+    ctx.restore();
+  }
+}
+
+
+
+
+
+
+/* ══════════════ GENERATE FLOW ══════════════ */
+document.getElementById('gen-btn').addEventListener('click', async()=>{
+  document.getElementById('gen-btn').disabled=true;
+  document.getElementById('dl-btn').style.display='none';
+  document.getElementById('prog-wrap').style.display='block';
+  setProg(0);
+
+  try{
+    /* Step A: Analyze template layout */
+    showThink('Analizando plantilla…','Claude detecta los recuadros y zona del jugador');
+    setStat('Analizando diseño de la plantilla…','proc');
+    setProg(15);
+    const layout=await analyzeTemplate();
+    setProg(35);
+
+    /* Step B: Remove background from player photo */
+    showThink('Recortando jugador…','Eliminando fondo de la foto');
+    setStat('Eliminando fondo de la foto…','proc');
+    await sleep(80);
+    const playerCut=removeBg(img2);
+    setProg(60);
+
+    /* Step C: Compose card */
+    showThink('Componiendo figurita…','Colocando elementos sobre la plantilla');
+    setStat('Componiendo la figurita…','proc');
+    await sleep(80);
+    await drawCard(layout, playerCut);
+    setProg(100);
+
+    hideThink();
+    setStat('¡Figurita generada! 🎉','ok');
+    document.getElementById('dl-btn').style.display='block';
+
+  }catch(e){
+    hideThink();
+    setStat('Error: '+e.message,'err');
+    console.error(e);
+  }
+
+  document.getElementById('gen-btn').disabled=false;
+  setTimeout(()=>{document.getElementById('prog-wrap').style.display='none';setProg(0);},1300);
+});
+
+/* ══════════════ DOWNLOAD ══════════════
+   Exporta exactamente 4.8 × 6.5 pulgadas a 300 DPI
+   → 1440 × 1950 px (sin letterbox, sin crop, pixel-perfect)
+══════════════════════════════════════════════════════ */
+document.getElementById('dl-btn').addEventListener('click',()=>{
+  const DPI = 300;
+  const EW = Math.round(4.8 * DPI);  // 1440 px
+  const EH = Math.round(6.5 * DPI);  // 1950 px
+
+  const exp = document.createElement('canvas');
+  exp.width  = EW;
+  exp.height = EH;
+  const ec = exp.getContext('2d');
+
+  // Escalar el canvas interno (461×624) al tamaño de exportación (1440×1950)
+  // Ambos tienen la misma relación 4.8:6.5 → escala pura, sin distorsión ni recorte
+  ec.imageSmoothingEnabled = true;
+  ec.imageSmoothingQuality = 'high';
+  ec.drawImage(canvas, 0, 0, EW, EH);
+
+  const a = document.createElement('a');
+  a.download = 'figurita-panini-300dpi.png';
+  a.href = exp.toDataURL('image/png');
+  a.click();
+});
+
+/* ══════════════ INIT CANVAS ══════════════ */
+(function(){
+  drawInitialCanvas();
+})();
+</script>
+</body>
+</html>
